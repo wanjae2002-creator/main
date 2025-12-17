@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  # 헬퍼 함수를 사용하여 고유한 이름을 생성합니다.
+  name: {{ include "test-app.fullname" . }} 
+  labels:
+    {{ include "test-app.labels" . | nindent 4 }} # 레이블 표준화
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{ include "test-app.selectorLabels" . | nindent 6 }} # 레이블 표준화
+  template:
+    metadata:
+      labels:
+        {{ include "test-app.selectorLabels" . | nindent 8 }} # 레이블 표준화
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              # Node.js 앱이 리스닝하는 3000번 포트를 직접 지정해야 합니다.
+              containerPort: 3000 # <-- **이것이 중요합니다.**
+              protocol: TCP

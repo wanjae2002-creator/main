@@ -1,0 +1,9 @@
+# .helmignore
+
+# Helm 배포 시 Node.js 의존성 폴더를 포함하지 않음 (크기 초과 방지)
+node_modules/
+
+# 임시 파일이나 Git 관련 파일 제외
+*.git
+*.tgz
+.DS_Store
