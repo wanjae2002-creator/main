@@ -1,0 +1,19 @@
+apiVersion : apps/v1
+kind: Deployment
+metadata:
+  name: cicdtest 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cicdtest
+  template:
+    metadata:
+      labels:
+        app: cicdtest 
+    spec:
+      containers:
+        - name: cicdtest 
+          image: acrcicd.azurecr.io/cicdtest
+          ports:
+          - containerPort: 80
